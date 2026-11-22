@@ -7,6 +7,8 @@ import jakarta.persistence.Embedded;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
 import java.time.Instant;
 import lombok.AccessLevel;
@@ -42,6 +44,10 @@ public class User extends AggregateRoot {
   @AttributeOverride(name = "value", column = @Column(name = "nickname", nullable = false))
   private Nickname nickname;
 
+  @Enumerated(EnumType.STRING)
+  @Column(name = "role", nullable = false)
+  private UserRole role;
+
   @CreatedDate
   @Column(name = "created_at", nullable = false, updatable = false)
   private Instant createdAt;
@@ -51,15 +57,28 @@ public class User extends AggregateRoot {
   private Instant updatedAt;
 
   private User(
-      @NonNull Email email, @NonNull EncodedPassword password, @NonNull Nickname nickname) {
+      @NonNull Email email,
+      @NonNull EncodedPassword password,
+      @NonNull Nickname nickname,
+      @NonNull UserRole role) {
     this.id = UserId.create();
     this.email = email;
     this.password = password;
     this.nickname = nickname;
+    this.role = role;
   }
 
-  public static User register(
+  public static User registerAdmin(
       @NonNull Email email, @NonNull EncodedPassword password, @NonNull Nickname nickname) {
-    return new User(email, password, nickname);
+    return new User(email, password, nickname, UserRole.ADMIN);
+  }
+
+  public static User registerMember(
+      @NonNull Email email, @NonNull EncodedPassword password, @NonNull Nickname nickname) {
+    return new User(email, password, nickname, UserRole.MEMBER);
+  }
+
+  public void changeNickname(@NonNull Nickname nickname) {
+    this.nickname = nickname;
   }
 }

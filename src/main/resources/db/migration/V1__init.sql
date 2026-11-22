@@ -19,6 +19,7 @@ CREATE TABLE users(
   email TEXT NOT NULL UNIQUE,
   password TEXT NOT NULL,
   nickname TEXT NOT NULL,
+  role TEXT NOT NULL,
   created_at TIMESTAMP WITH TIME ZONE NOT NULL,
   updated_at TIMESTAMP WITH TIME ZONE NOT NULL
 );
