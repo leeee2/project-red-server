@@ -11,7 +11,7 @@ import org.springframework.data.domain.DomainEvents;
 public abstract class AggregateRoot extends BaseEntity {
   private final transient List<DomainEvent> domainEvents = new ArrayList<>();
 
-  protected void registerEvent(@NonNull DomainEvent event) {
+  protected final void registerEvent(@NonNull DomainEvent event) {
     domainEvents.add(event);
   }
 

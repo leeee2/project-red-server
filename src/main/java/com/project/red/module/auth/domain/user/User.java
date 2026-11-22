@@ -66,6 +66,8 @@ public class User extends AggregateRoot {
     this.password = password;
     this.nickname = nickname;
     this.role = role;
+
+    registerEvent(UserRegisteredEvent.of(id, role));
   }
 
   public static User registerAdmin(
