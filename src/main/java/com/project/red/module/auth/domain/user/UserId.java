@@ -1,6 +1,6 @@
 package com.project.red.module.auth.domain.user;
 
-import com.project.red.buildingblock.domain.EntityId;
+import com.project.red.buildingblock.domain.BaseId;
 import jakarta.persistence.Embeddable;
 import java.util.UUID;
 import lombok.AccessLevel;
@@ -9,7 +9,7 @@ import lombok.NonNull;
 
 @Embeddable
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class UserId extends EntityId {
+public class UserId extends BaseId {
   private UserId(UUID value) {
     super(value);
   }

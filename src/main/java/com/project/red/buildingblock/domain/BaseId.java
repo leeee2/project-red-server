@@ -11,10 +11,10 @@ import lombok.NonNull;
 @Getter
 @MappedSuperclass
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public abstract class EntityId {
+public abstract class BaseId {
   private UUID value;
 
-  protected EntityId(@NonNull UUID value) {
+  protected BaseId(@NonNull UUID value) {
     this.value = value;
   }
 
@@ -27,10 +27,12 @@ public abstract class EntityId {
     if (this == other) {
       return true;
     }
+
     if (other == null || getClass() != other.getClass()) {
       return false;
     }
-    return value.equals(((EntityId) other).value);
+
+    return value.equals(((BaseId) other).value);
   }
 
   @Override
