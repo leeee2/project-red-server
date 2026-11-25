@@ -18,6 +18,7 @@ import lombok.NoArgsConstructor;
 import lombok.NonNull;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
+import org.springframework.data.domain.Persistable;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
 @Entity
@@ -26,7 +27,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @Getter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class User extends AggregateRoot {
+public class User extends AggregateRoot implements Persistable<UserId> {
   @EmbeddedId
   @AttributeOverride(name = "value", column = @Column(name = "user_id"))
   @EqualsAndHashCode.Include
@@ -87,6 +88,16 @@ public class User extends AggregateRoot {
       @NonNull Nickname nickname,
       @NonNull EmailDuplicationChecker emailDuplicationChecker) {
     return new User(email, password, nickname, UserRole.MEMBER, emailDuplicationChecker);
+  }
+
+  @Override
+  public @NonNull UserId getId() {
+    return id;
+  }
+
+  @Override
+  public boolean isNew() {
+    return createdAt == null;
   }
 
   public void changeNickname(@NonNull Nickname nickname) {
