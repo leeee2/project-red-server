@@ -60,7 +60,10 @@ public class User extends AggregateRoot {
       @NonNull Email email,
       @NonNull EncodedPassword password,
       @NonNull Nickname nickname,
-      @NonNull UserRole role) {
+      @NonNull UserRole role,
+      @NonNull EmailDuplicationChecker emailDuplicationChecker) {
+    checkRule(new EmailUniquenessRule(email, emailDuplicationChecker));
+
     this.id = UserId.create();
     this.email = email;
     this.password = password;
@@ -71,13 +74,19 @@ public class User extends AggregateRoot {
   }
 
   public static User registerAdmin(
-      @NonNull Email email, @NonNull EncodedPassword password, @NonNull Nickname nickname) {
-    return new User(email, password, nickname, UserRole.ADMIN);
+      @NonNull Email email,
+      @NonNull EncodedPassword password,
+      @NonNull Nickname nickname,
+      @NonNull EmailDuplicationChecker emailDuplicationChecker) {
+    return new User(email, password, nickname, UserRole.ADMIN, emailDuplicationChecker);
   }
 
   public static User registerMember(
-      @NonNull Email email, @NonNull EncodedPassword password, @NonNull Nickname nickname) {
-    return new User(email, password, nickname, UserRole.MEMBER);
+      @NonNull Email email,
+      @NonNull EncodedPassword password,
+      @NonNull Nickname nickname,
+      @NonNull EmailDuplicationChecker emailDuplicationChecker) {
+    return new User(email, password, nickname, UserRole.MEMBER, emailDuplicationChecker);
   }
 
   public void changeNickname(@NonNull Nickname nickname) {
