@@ -1,8 +1,8 @@
 package com.project.red.module.auth.domain.user;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
-import com.github.f4b6a3.uuid.UuidCreator;
 import com.project.red.buildingblock.domain.DomainEvent;
+import com.project.red.shared.IdGenerator;
 import java.time.Instant;
 import java.util.UUID;
 import lombok.Getter;
@@ -22,7 +22,6 @@ public class UserRegisteredEvent extends DomainEvent {
   }
 
   static UserRegisteredEvent of(@NonNull UserId userId, @NonNull UserRole role) {
-    return new UserRegisteredEvent(
-        UuidCreator.getTimeOrderedEpoch(), Instant.now(), userId.getValue(), role);
+    return new UserRegisteredEvent(IdGenerator.newId(), Instant.now(), userId.getValue(), role);
   }
 }

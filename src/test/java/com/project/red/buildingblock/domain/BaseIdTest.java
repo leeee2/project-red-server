@@ -12,10 +12,6 @@ class BaseIdTest {
     FirstId(UUID value) {
       super(value);
     }
-
-    static FirstId create() {
-      return new FirstId(newValue());
-    }
   }
 
   static class SecondId extends BaseId {
@@ -29,18 +25,6 @@ class BaseIdTest {
     @Test
     void null_isRejected() {
       assertThatThrownBy(() -> new FirstId(null)).isInstanceOf(NullPointerException.class);
-    }
-  }
-
-  @Nested
-  class NewValue {
-    @Test
-    void newValue_isATimeOrderedUuid() {
-      UUID first = FirstId.create().getValue();
-      UUID second = FirstId.create().getValue();
-
-      assertThat(first.version()).isEqualTo(7);
-      assertThat(first.toString()).isLessThan(second.toString());
     }
   }
 

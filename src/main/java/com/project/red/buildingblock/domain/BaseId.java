@@ -1,6 +1,5 @@
 package com.project.red.buildingblock.domain;
 
-import com.github.f4b6a3.uuid.UuidCreator;
 import jakarta.persistence.MappedSuperclass;
 import java.util.UUID;
 import lombok.AccessLevel;
@@ -16,10 +15,6 @@ public abstract class BaseId {
 
   protected BaseId(@NonNull UUID value) {
     this.value = value;
-  }
-
-  protected static UUID newValue() {
-    return UuidCreator.getTimeOrderedEpoch();
   }
 
   @Override

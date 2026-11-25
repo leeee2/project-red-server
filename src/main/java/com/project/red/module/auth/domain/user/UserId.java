@@ -1,6 +1,7 @@
 package com.project.red.module.auth.domain.user;
 
 import com.project.red.buildingblock.domain.BaseId;
+import com.project.red.shared.IdGenerator;
 import jakarta.persistence.Embeddable;
 import java.util.UUID;
 import lombok.AccessLevel;
@@ -15,7 +16,7 @@ public class UserId extends BaseId {
   }
 
   public static UserId create() {
-    return new UserId(newValue());
+    return new UserId(IdGenerator.newId());
   }
 
   public static UserId of(@NonNull UUID value) {
