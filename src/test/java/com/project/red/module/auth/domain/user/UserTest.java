@@ -3,7 +3,7 @@ package com.project.red.module.auth.domain.user;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.project.red.buildingblock.domain.AggregateRootEvents;
+import com.project.red.buildingblock.domain.AggregateRootTestAccess;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
@@ -42,7 +42,7 @@ class UserTest {
     void registration_recordsOneEvent() {
       User user = User.registerMember(EMAIL, PASSWORD, NICKNAME);
 
-      assertThat(AggregateRootEvents.of(user))
+      assertThat(AggregateRootTestAccess.eventsOf(user))
           .singleElement()
           .isInstanceOfSatisfying(
               UserRegisteredEvent.class,
@@ -96,7 +96,7 @@ class UserTest {
   class Constructor {
     @Test
     void jpaConstructor_recordsNoEvent() {
-      assertThat(AggregateRootEvents.of(new User())).isEmpty();
+      assertThat(AggregateRootTestAccess.eventsOf(new User())).isEmpty();
     }
   }
 }
