@@ -11,7 +11,7 @@ import lombok.NonNull;
 @Embeddable
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class UserId extends BaseId {
-  private UserId(UUID value) {
+  private UserId(@NonNull UUID value) {
     super(value);
   }
 
