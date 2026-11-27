@@ -32,7 +32,7 @@ class BaseIdTest {
   class Equals {
     @Test
     void sameTypeAndValue_isTrue() {
-      UUID value = UUID.randomUUID();
+      var value = UUID.randomUUID();
 
       assertThat(new FirstId(value)).isEqualTo(new FirstId(value));
     }
@@ -44,7 +44,7 @@ class BaseIdTest {
 
     @Test
     void differentIdType_isFalse() {
-      UUID value = UUID.randomUUID();
+      var value = UUID.randomUUID();
 
       assertThat(new FirstId(value)).isNotEqualTo(new SecondId(value));
       assertThat(new SecondId(value)).isNotEqualTo(new FirstId(value));
@@ -55,7 +55,7 @@ class BaseIdTest {
   class HashCode {
     @Test
     void equalIds_shareTheSameHashCode() {
-      UUID value = UUID.randomUUID();
+      var value = UUID.randomUUID();
 
       assertThat(new FirstId(value)).hasSameHashCodeAs(new FirstId(value));
     }
