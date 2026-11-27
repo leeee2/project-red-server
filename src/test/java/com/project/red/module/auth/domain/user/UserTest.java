@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class UserTest {
   private static final Email EMAIL = Email.of("user@example.com");
-  private static final Nickname NICKNAME = Nickname.of("닉네임");
+  private static final Nickname NICKNAME = Nickname.of("nickname");
   private static final EncodedPassword PASSWORD = EncodedPassword.of("{bcrypt}$2a$10$hash");
   private static final EmailDuplicationChecker NOT_DUPLICATED = email -> false;
   private static final EmailDuplicationChecker DUPLICATED = email -> true;
@@ -92,9 +92,9 @@ class UserTest {
     void newNickname_replacesTheOld() {
       User user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
 
-      user.changeNickname(Nickname.of("바뀜"));
+      user.changeNickname(Nickname.of("changed"));
 
-      assertThat(user.getNickname()).isEqualTo(Nickname.of("바뀜"));
+      assertThat(user.getNickname()).isEqualTo(Nickname.of("changed"));
     }
 
     @Test

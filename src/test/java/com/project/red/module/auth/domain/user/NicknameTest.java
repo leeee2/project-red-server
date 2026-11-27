@@ -13,7 +13,7 @@ class NicknameTest {
   @Nested
   class Of {
     @ParameterizedTest
-    @ValueSource(strings = {"a", "가나다라마바사아자차카타파하거너더러머버"})
+    @ValueSource(strings = {"a", "12345678901234567890"})
     void oneToTwentyCharacters_areAccepted(String value) {
       assertThat(Nickname.of(value).getValue()).isEqualTo(value);
     }
