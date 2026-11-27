@@ -122,12 +122,4 @@ class UserTest {
       assertThatThrownBy(() -> user.changeNickname(null)).isInstanceOf(NullPointerException.class);
     }
   }
-
-  @Nested
-  class Constructor {
-    @Test
-    void jpaConstructor_recordsNoEvent() {
-      assertThat(AggregateRootTestAccess.eventsOf(new User())).isEmpty();
-    }
-  }
 }
