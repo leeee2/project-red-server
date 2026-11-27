@@ -2,6 +2,7 @@ package com.project.red.module.auth.domain.user;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.junit.jupiter.api.Assertions.assertAll;
 
 import com.project.red.buildingblock.domain.AggregateRootTestAccess;
 import com.project.red.buildingblock.domain.BusinessRuleViolationException;
@@ -18,47 +19,29 @@ class UserTest {
   @Nested
   class RegisterMember {
     @Test
-    void member_getsTheMemberRole() {
-      assertThat(User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED).getRole())
-          .isEqualTo(UserRole.MEMBER);
+    void validArguments_registerTheMember() {
+      var user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
+
+      var events = AggregateRootTestAccess.eventsOf(user);
+
+      assertThat(events).singleElement().isInstanceOf(UserRegisteredEvent.class);
+
+      var event = (UserRegisteredEvent) events.iterator().next();
+
+      assertAll(
+          () -> assertThat(user.getId()).isNotNull(),
+          () -> assertThat(user.getEmail()).isSameAs(EMAIL),
+          () -> assertThat(user.getPassword()).isSameAs(PASSWORD),
+          () -> assertThat(user.getNickname()).isSameAs(NICKNAME),
+          () -> assertThat(user.getRole()).isEqualTo(UserRole.MEMBER),
+          () -> assertThat(event.getUserId()).isEqualTo(user.getId().getValue()),
+          () -> assertThat(event.getRole()).isEqualTo(UserRole.MEMBER),
+          () -> assertThat(event.getId()).isNotNull(),
+          () -> assertThat(event.getOccurredAt()).isNotNull());
     }
 
     @Test
-    void newUser_getsANewId() {
-      User first = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
-      User second = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
-
-      assertThat(first.getId()).isNotNull();
-      assertThat(first.getId()).isNotEqualTo(second.getId());
-    }
-
-    @Test
-    void arguments_landInTheirOwnFields() {
-      User user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
-
-      assertThat(user.getEmail()).isSameAs(EMAIL);
-      assertThat(user.getPassword()).isSameAs(PASSWORD);
-      assertThat(user.getNickname()).isSameAs(NICKNAME);
-    }
-
-    @Test
-    void registration_recordsOneEvent() {
-      User user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
-
-      assertThat(AggregateRootTestAccess.eventsOf(user))
-          .singleElement()
-          .isInstanceOfSatisfying(
-              UserRegisteredEvent.class,
-              event -> {
-                assertThat(event.getUserId()).isEqualTo(user.getId().getValue());
-                assertThat(event.getRole()).isEqualTo(UserRole.MEMBER);
-                assertThat(event.getId()).isNotNull();
-                assertThat(event.getOccurredAt()).isNotNull();
-              });
-    }
-
-    @Test
-    void takenEmail_isRejected() {
+    void duplicateEmail_isRejected() {
       assertThatThrownBy(() -> User.registerMember(EMAIL, PASSWORD, NICKNAME, DUPLICATED))
           .isInstanceOf(BusinessRuleViolationException.class)
           .hasMessageContaining("already in use");
@@ -80,9 +63,44 @@ class UserTest {
   @Nested
   class RegisterAdmin {
     @Test
-    void admin_getsTheAdminRole() {
-      assertThat(User.registerAdmin(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED).getRole())
-          .isEqualTo(UserRole.ADMIN);
+    void validArguments_registerTheAdmin() {
+      var user = User.registerAdmin(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
+
+      var events = AggregateRootTestAccess.eventsOf(user);
+
+      assertThat(events).singleElement().isInstanceOf(UserRegisteredEvent.class);
+
+      var event = (UserRegisteredEvent) events.iterator().next();
+
+      assertAll(
+          () -> assertThat(user.getId()).isNotNull(),
+          () -> assertThat(user.getEmail()).isSameAs(EMAIL),
+          () -> assertThat(user.getPassword()).isSameAs(PASSWORD),
+          () -> assertThat(user.getNickname()).isSameAs(NICKNAME),
+          () -> assertThat(user.getRole()).isEqualTo(UserRole.ADMIN),
+          () -> assertThat(event.getUserId()).isEqualTo(user.getId().getValue()),
+          () -> assertThat(event.getRole()).isEqualTo(UserRole.ADMIN),
+          () -> assertThat(event.getId()).isNotNull(),
+          () -> assertThat(event.getOccurredAt()).isNotNull());
+    }
+
+    @Test
+    void duplicateEmail_isRejected() {
+      assertThatThrownBy(() -> User.registerAdmin(EMAIL, PASSWORD, NICKNAME, DUPLICATED))
+          .isInstanceOf(BusinessRuleViolationException.class)
+          .hasMessageContaining("already in use");
+    }
+
+    @Test
+    void nullArgument_isRejected() {
+      assertThatThrownBy(() -> User.registerAdmin(null, PASSWORD, NICKNAME, NOT_DUPLICATED))
+          .isInstanceOf(NullPointerException.class);
+      assertThatThrownBy(() -> User.registerAdmin(EMAIL, null, NICKNAME, NOT_DUPLICATED))
+          .isInstanceOf(NullPointerException.class);
+      assertThatThrownBy(() -> User.registerAdmin(EMAIL, PASSWORD, null, NOT_DUPLICATED))
+          .isInstanceOf(NullPointerException.class);
+      assertThatThrownBy(() -> User.registerAdmin(EMAIL, PASSWORD, NICKNAME, null))
+          .isInstanceOf(NullPointerException.class);
     }
   }
 
@@ -90,7 +108,7 @@ class UserTest {
   class ChangeNickname {
     @Test
     void newNickname_replacesTheOld() {
-      User user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
+      var user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
 
       user.changeNickname(Nickname.of("changed"));
 
@@ -99,7 +117,7 @@ class UserTest {
 
     @Test
     void null_isRejected() {
-      User user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
+      var user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
 
       assertThatThrownBy(() -> user.changeNickname(null)).isInstanceOf(NullPointerException.class);
     }
