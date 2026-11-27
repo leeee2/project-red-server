@@ -14,7 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-class RegisterMemberHandler implements CommandHandler<RegisterMemberCommand, RegisterMemberResult> {
+class RegisterMemberCommandHandler
+    implements CommandHandler<RegisterMemberCommand, RegisterMemberResult> {
   private final UserRepository userRepository;
   private final PasswordEncoder passwordEncoder;
 
