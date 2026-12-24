@@ -3,7 +3,6 @@ package com.project.red.module.auth.domain.user;
 import com.project.red.buildingblock.domain.AggregateRoot;
 import jakarta.persistence.AttributeOverride;
 import jakarta.persistence.Column;
-import jakarta.persistence.Embedded;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
@@ -33,17 +32,14 @@ public class User extends AggregateRoot implements Persistable<UserId> {
   @EqualsAndHashCode.Include
   private UserId id;
 
-  @Embedded
-  @AttributeOverride(name = "value", column = @Column(name = "email", nullable = false))
-  private Email email;
+  @Column(name = "email", nullable = false)
+  private String email;
 
-  @Embedded
-  @AttributeOverride(name = "value", column = @Column(name = "password", nullable = false))
-  private EncodedPassword password;
+  @Column(name = "password", nullable = false)
+  private String password;
 
-  @Embedded
-  @AttributeOverride(name = "value", column = @Column(name = "nickname", nullable = false))
-  private Nickname nickname;
+  @Column(name = "nickname", nullable = false)
+  private String nickname;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "role", nullable = false)
@@ -58,9 +54,9 @@ public class User extends AggregateRoot implements Persistable<UserId> {
   private Instant updatedAt;
 
   private User(
-      @NonNull Email email,
-      @NonNull EncodedPassword password,
-      @NonNull Nickname nickname,
+      @NonNull String email,
+      @NonNull String password,
+      @NonNull String nickname,
       @NonNull UserRole role,
       @NonNull EmailDuplicationChecker emailDuplicationChecker) {
     checkRule(new EmailUniquenessRule(email, emailDuplicationChecker));
@@ -75,17 +71,17 @@ public class User extends AggregateRoot implements Persistable<UserId> {
   }
 
   public static User registerAdmin(
-      @NonNull Email email,
-      @NonNull EncodedPassword password,
-      @NonNull Nickname nickname,
+      @NonNull String email,
+      @NonNull String password,
+      @NonNull String nickname,
       @NonNull EmailDuplicationChecker emailDuplicationChecker) {
     return new User(email, password, nickname, UserRole.ADMIN, emailDuplicationChecker);
   }
 
   public static User registerMember(
-      @NonNull Email email,
-      @NonNull EncodedPassword password,
-      @NonNull Nickname nickname,
+      @NonNull String email,
+      @NonNull String password,
+      @NonNull String nickname,
       @NonNull EmailDuplicationChecker emailDuplicationChecker) {
     return new User(email, password, nickname, UserRole.MEMBER, emailDuplicationChecker);
   }
@@ -100,7 +96,7 @@ public class User extends AggregateRoot implements Persistable<UserId> {
     return createdAt == null;
   }
 
-  public void changeNickname(@NonNull Nickname nickname) {
+  public void changeNickname(@NonNull String nickname) {
     this.nickname = nickname;
   }
 }

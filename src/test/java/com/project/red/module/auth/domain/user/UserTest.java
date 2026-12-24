@@ -10,9 +10,9 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 class UserTest {
-  private static final Email EMAIL = Email.of("user@example.com");
-  private static final Nickname NICKNAME = Nickname.of("nickname");
-  private static final EncodedPassword PASSWORD = EncodedPassword.of("{bcrypt}$2a$10$hash");
+  private static final String EMAIL = "user@example.com";
+  private static final String NICKNAME = "nickname";
+  private static final String PASSWORD = "{bcrypt}$2a$10$hash";
   private static final EmailDuplicationChecker NOT_DUPLICATED = email -> false;
   private static final EmailDuplicationChecker DUPLICATED = email -> true;
 
@@ -110,9 +110,9 @@ class UserTest {
     void newNickname_replacesTheOld() {
       var user = User.registerMember(EMAIL, PASSWORD, NICKNAME, NOT_DUPLICATED);
 
-      user.changeNickname(Nickname.of("changed"));
+      user.changeNickname("changed");
 
-      assertThat(user.getNickname()).isEqualTo(Nickname.of("changed"));
+      assertThat(user.getNickname()).isEqualTo("changed");
     }
 
     @Test

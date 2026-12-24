@@ -1,7 +1,5 @@
 package com.project.red.module.auth.infrastructure.user;
 
-import com.project.red.module.auth.domain.user.EncodedPassword;
-import com.project.red.module.auth.domain.user.Password;
 import com.project.red.module.auth.domain.user.PasswordEncoder;
 import lombok.NonNull;
 import org.springframework.security.crypto.factory.PasswordEncoderFactories;
@@ -13,7 +11,7 @@ class SpringSecurityPasswordEncoder implements PasswordEncoder {
       PasswordEncoderFactories.createDelegatingPasswordEncoder();
 
   @Override
-  public EncodedPassword encode(@NonNull Password password) {
-    return EncodedPassword.of(delegate.encode(password.getValue()));
+  public String encode(@NonNull String rawPassword) {
+    return delegate.encode(rawPassword);
   }
 }

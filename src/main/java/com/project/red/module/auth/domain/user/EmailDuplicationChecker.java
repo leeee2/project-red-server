@@ -2,5 +2,5 @@ package com.project.red.module.auth.domain.user;
 
 @FunctionalInterface
 public interface EmailDuplicationChecker {
-  boolean isDuplicated(Email email);
+  boolean isDuplicated(String email);
 }

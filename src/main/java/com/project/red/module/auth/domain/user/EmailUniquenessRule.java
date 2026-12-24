@@ -3,7 +3,7 @@ package com.project.red.module.auth.domain.user;
 import com.project.red.buildingblock.domain.BusinessRule;
 import lombok.NonNull;
 
-record EmailUniquenessRule(@NonNull Email email, @NonNull EmailDuplicationChecker checker)
+record EmailUniquenessRule(@NonNull String email, @NonNull EmailDuplicationChecker checker)
     implements BusinessRule {
   @Override
   public boolean isBroken() {

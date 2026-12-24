@@ -5,5 +5,5 @@ import org.springframework.data.repository.Repository;
 public interface UserRepository extends Repository<User, UserId> {
   User save(User user);
 
-  boolean existsByEmail(Email email);
+  boolean existsByEmail(String email);
 }
