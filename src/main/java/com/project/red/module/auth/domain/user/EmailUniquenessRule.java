@@ -15,8 +15,8 @@ final class EmailUniquenessRule implements BusinessRule {
   }
 
   @Override
-  public String getCode() {
-    return "EMAIL_DUPLICATED";
+  public String getProblemType() {
+    return "email-duplicated";
   }
 
   @Override

@@ -19,11 +19,11 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @Order(Ordered.HIGHEST_PRECEDENCE)
 final class GlobalExceptionHandler {
   private static final String TYPE_BASE = "https://project-red.com/problems/";
-  private static final String VALIDATION_FAILED = "VALIDATION_FAILED";
+  private static final String VALIDATION_FAILED = "validation-failed";
 
   @ExceptionHandler(BusinessRuleViolationException.class)
   ProblemDetail handleBusinessRuleViolation(BusinessRuleViolationException exception) {
-    return problem(HttpStatus.CONFLICT, exception.getMessage(), exception.getCode());
+    return problem(HttpStatus.CONFLICT, exception.getMessage(), exception.getProblemType());
   }
 
   @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -37,18 +37,18 @@ final class GlobalExceptionHandler {
     return problem;
   }
 
-  private static ProblemDetail problem(HttpStatus status, String detail, String code) {
+  private static ProblemDetail problem(HttpStatus status, String detail, String problemType) {
     var problem = ProblemDetail.forStatusAndDetail(status, detail);
 
-    problem.setType(URI.create(TYPE_BASE + code.toLowerCase().replace('_', '-')));
-    problem.setTitle(titleOf(code));
+    problem.setType(URI.create(TYPE_BASE + problemType));
+    problem.setTitle(titleOf(problemType));
 
     return problem;
   }
 
-  private static String titleOf(String code) {
-    return Arrays.stream(code.split("_"))
-        .map(word -> word.charAt(0) + word.substring(1).toLowerCase())
+  private static String titleOf(String problemType) {
+    return Arrays.stream(problemType.split("-"))
+        .map(word -> Character.toUpperCase(word.charAt(0)) + word.substring(1))
         .collect(joining(" "));
   }
 
