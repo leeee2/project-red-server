@@ -22,8 +22,9 @@ class RegisterMemberCommandHandler
     var user =
         User.registerMember(
             command.email(),
-            passwordEncoder.encode(command.password()),
+            command.password(),
             command.nickname(),
+            passwordEncoder,
             userRepository::existsByEmail);
 
     userRepository.save(user);
