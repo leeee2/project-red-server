@@ -39,7 +39,11 @@ final class GlobalExceptionHandlerTest {
           () -> assertThat(response.status()).isEqualTo(409),
           () ->
               assertThat(response.body().path("type").asString())
-                  .isEqualTo(TYPE_BASE + "email-duplicated"));
+                  .isEqualTo(TYPE_BASE + "email-duplicated"),
+          () -> assertThat(response.body().path("title").asString()).isEqualTo("Email Duplicated"),
+          () ->
+              assertThat(response.body().path("detail").asString())
+                  .isEqualTo("that email address is already in use"));
     }
 
     @Test
@@ -51,6 +55,7 @@ final class GlobalExceptionHandlerTest {
           () ->
               assertThat(response.body().path("type").asString())
                   .isEqualTo(TYPE_BASE + "validation-failed"),
+          () -> assertThat(response.body().path("title").asString()).isEqualTo("Validation Failed"),
           () ->
               assertThat(
                       response
