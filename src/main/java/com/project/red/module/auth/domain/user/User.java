@@ -58,13 +58,13 @@ public class User extends AggregateRoot implements Persistable<UserId> {
       @NonNull String rawPassword,
       @NonNull String nickname,
       @NonNull UserRole role,
-      @NonNull PasswordEncoder passwordEncoder,
+      @NonNull PasswordHasher passwordHasher,
       @NonNull EmailDuplicationChecker emailDuplicationChecker) {
     checkRule(new EmailUniquenessRule(email, emailDuplicationChecker));
 
     this.id = UserId.create();
     this.email = email;
-    this.password = passwordEncoder.encode(rawPassword);
+    this.password = passwordHasher.hash(rawPassword);
     this.nickname = nickname;
     this.role = role;
 
@@ -75,20 +75,20 @@ public class User extends AggregateRoot implements Persistable<UserId> {
       @NonNull String email,
       @NonNull String rawPassword,
       @NonNull String nickname,
-      @NonNull PasswordEncoder passwordEncoder,
+      @NonNull PasswordHasher passwordHasher,
       @NonNull EmailDuplicationChecker emailDuplicationChecker) {
     return new User(
-        email, rawPassword, nickname, UserRole.ADMIN, passwordEncoder, emailDuplicationChecker);
+        email, rawPassword, nickname, UserRole.ADMIN, passwordHasher, emailDuplicationChecker);
   }
 
   public static User registerMember(
       @NonNull String email,
       @NonNull String rawPassword,
       @NonNull String nickname,
-      @NonNull PasswordEncoder passwordEncoder,
+      @NonNull PasswordHasher passwordHasher,
       @NonNull EmailDuplicationChecker emailDuplicationChecker) {
     return new User(
-        email, rawPassword, nickname, UserRole.MEMBER, passwordEncoder, emailDuplicationChecker);
+        email, rawPassword, nickname, UserRole.MEMBER, passwordHasher, emailDuplicationChecker);
   }
 
   @Override

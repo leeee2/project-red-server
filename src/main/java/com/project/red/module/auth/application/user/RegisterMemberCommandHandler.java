@@ -1,7 +1,7 @@
 package com.project.red.module.auth.application.user;
 
 import com.project.red.buildingblock.application.CommandHandler;
-import com.project.red.module.auth.domain.user.PasswordEncoder;
+import com.project.red.module.auth.domain.user.PasswordHasher;
 import com.project.red.module.auth.domain.user.User;
 import com.project.red.module.auth.domain.user.UserRepository;
 import lombok.NonNull;
@@ -14,7 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 class RegisterMemberCommandHandler
     implements CommandHandler<RegisterMemberCommand, RegisterMemberResult> {
   private final UserRepository userRepository;
-  private final PasswordEncoder passwordEncoder;
+  private final PasswordHasher passwordHasher;
 
   @Override
   @Transactional
@@ -24,7 +24,7 @@ class RegisterMemberCommandHandler
             command.email(),
             command.password(),
             command.nickname(),
-            passwordEncoder,
+            passwordHasher,
             userRepository::existsByEmail);
 
     userRepository.save(user);

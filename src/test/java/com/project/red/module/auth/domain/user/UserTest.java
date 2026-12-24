@@ -15,7 +15,7 @@ class UserTest {
   private static final String NICKNAME = "nickname";
   private static final String RAW_PASSWORD = "abcd1234";
   private static final String ENCODED_PASSWORD = "{bcrypt}abcd1234";
-  private static final PasswordEncoder ENCODER = rawPassword -> "{bcrypt}" + rawPassword;
+  private static final PasswordHasher HASHER = rawPassword -> "{bcrypt}" + rawPassword;
   private static final EmailDuplicationChecker NOT_DUPLICATED = email -> false;
   private static final EmailDuplicationChecker DUPLICATED = email -> true;
 
@@ -23,7 +23,7 @@ class UserTest {
   class RegisterMember {
     @Test
     void validArguments_registerTheMember() {
-      var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, NOT_DUPLICATED);
+      var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED);
 
       var events = AggregateRootTestAccess.eventsOf(user);
 
@@ -46,18 +46,18 @@ class UserTest {
     @Test
     void duplicateEmail_isRejected() {
       assertThatThrownBy(
-              () -> User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, DUPLICATED))
+              () -> User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, DUPLICATED))
           .isInstanceOf(BusinessRuleViolationException.class)
           .hasFieldOrPropertyWithValue("code", "EMAIL_DUPLICATED")
           .hasMessageContaining("already in use");
     }
 
     @Test
-    void duplicateEmail_skipsEncoding() {
-      var encodeCalls = new AtomicInteger();
-      PasswordEncoder counting =
+    void duplicateEmail_skipsHashing() {
+      var hashCalls = new AtomicInteger();
+      PasswordHasher counting =
           rawPassword -> {
-            encodeCalls.incrementAndGet();
+            hashCalls.incrementAndGet();
 
             return "{bcrypt}" + rawPassword;
           };
@@ -66,23 +66,23 @@ class UserTest {
               () -> User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, counting, DUPLICATED))
           .isInstanceOf(BusinessRuleViolationException.class);
 
-      assertThat(encodeCalls).hasValue(0);
+      assertThat(hashCalls).hasValue(0);
     }
 
     @Test
     void nullArgument_isRejected() {
       assertThatThrownBy(
-              () -> User.registerMember(null, RAW_PASSWORD, NICKNAME, ENCODER, NOT_DUPLICATED))
+              () -> User.registerMember(null, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
-      assertThatThrownBy(() -> User.registerMember(EMAIL, null, NICKNAME, ENCODER, NOT_DUPLICATED))
+      assertThatThrownBy(() -> User.registerMember(EMAIL, null, NICKNAME, HASHER, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
       assertThatThrownBy(
-              () -> User.registerMember(EMAIL, RAW_PASSWORD, null, ENCODER, NOT_DUPLICATED))
+              () -> User.registerMember(EMAIL, RAW_PASSWORD, null, HASHER, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
       assertThatThrownBy(
               () -> User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, null, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
-      assertThatThrownBy(() -> User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, null))
+      assertThatThrownBy(() -> User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, null))
           .isInstanceOf(NullPointerException.class);
     }
   }
@@ -91,7 +91,7 @@ class UserTest {
   class RegisterAdmin {
     @Test
     void validArguments_registerTheAdmin() {
-      var user = User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, NOT_DUPLICATED);
+      var user = User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED);
 
       var events = AggregateRootTestAccess.eventsOf(user);
 
@@ -114,7 +114,7 @@ class UserTest {
     @Test
     void duplicateEmail_isRejected() {
       assertThatThrownBy(
-              () -> User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, DUPLICATED))
+              () -> User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, DUPLICATED))
           .isInstanceOf(BusinessRuleViolationException.class)
           .hasFieldOrPropertyWithValue("code", "EMAIL_DUPLICATED")
           .hasMessageContaining("already in use");
@@ -123,17 +123,17 @@ class UserTest {
     @Test
     void nullArgument_isRejected() {
       assertThatThrownBy(
-              () -> User.registerAdmin(null, RAW_PASSWORD, NICKNAME, ENCODER, NOT_DUPLICATED))
+              () -> User.registerAdmin(null, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
-      assertThatThrownBy(() -> User.registerAdmin(EMAIL, null, NICKNAME, ENCODER, NOT_DUPLICATED))
+      assertThatThrownBy(() -> User.registerAdmin(EMAIL, null, NICKNAME, HASHER, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
       assertThatThrownBy(
-              () -> User.registerAdmin(EMAIL, RAW_PASSWORD, null, ENCODER, NOT_DUPLICATED))
+              () -> User.registerAdmin(EMAIL, RAW_PASSWORD, null, HASHER, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
       assertThatThrownBy(
               () -> User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, null, NOT_DUPLICATED))
           .isInstanceOf(NullPointerException.class);
-      assertThatThrownBy(() -> User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, null))
+      assertThatThrownBy(() -> User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, null))
           .isInstanceOf(NullPointerException.class);
     }
   }
@@ -142,7 +142,7 @@ class UserTest {
   class ChangeNickname {
     @Test
     void newNickname_replacesTheOld() {
-      var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, NOT_DUPLICATED);
+      var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED);
 
       user.changeNickname("changed");
 
@@ -151,7 +151,7 @@ class UserTest {
 
     @Test
     void null_isRejected() {
-      var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, NOT_DUPLICATED);
+      var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED);
 
       assertThatThrownBy(() -> user.changeNickname(null)).isInstanceOf(NullPointerException.class);
     }
