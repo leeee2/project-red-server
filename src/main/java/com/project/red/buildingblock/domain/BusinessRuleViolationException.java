@@ -4,7 +4,7 @@ import lombok.Getter;
 import lombok.NonNull;
 
 @Getter
-public class BusinessRuleViolationException extends RuntimeException {
+public final class BusinessRuleViolationException extends RuntimeException {
   private final String code;
 
   public BusinessRuleViolationException(@NonNull BusinessRule rule) {

@@ -20,12 +20,12 @@ import tools.jackson.databind.ObjectMapper;
 
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-class ProblemDetailAuthenticationEntryPointTest {
+final class ProblemDetailAuthenticationEntryPointTest {
   @LocalServerPort int port;
   @Autowired ObjectMapper mapper;
 
   @Nested
-  class Commence {
+  final class Commence {
     @Test
     void protectedPath_isForbiddenAsProblemJson() throws Exception {
       var response = get("/api/users");

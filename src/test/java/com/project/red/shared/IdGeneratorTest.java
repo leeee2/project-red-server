@@ -5,9 +5,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-class IdGeneratorTest {
+final class IdGeneratorTest {
   @Nested
-  class NewId {
+  final class NewId {
     @Test
     void generatedId_isUuidVersionSeven() {
       assertThat(IdGenerator.newId().version()).isEqualTo(7);

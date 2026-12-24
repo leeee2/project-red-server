@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.modulith.ApplicationModule;
 import org.springframework.modulith.core.ApplicationModules;
 
-class ModularityTest {
+final class ModularityTest {
   private static final String WRAPPER = "module";
 
   private static final ApplicationModules MODULES = ApplicationModules.of(RedApplication.class);

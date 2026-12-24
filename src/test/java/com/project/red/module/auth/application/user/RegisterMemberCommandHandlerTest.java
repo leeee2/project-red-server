@@ -21,13 +21,13 @@ import org.springframework.test.context.event.RecordApplicationEvents;
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
 @RecordApplicationEvents
-class RegisterMemberCommandHandlerTest {
+final class RegisterMemberCommandHandlerTest {
   @Autowired CommandHandler<RegisterMemberCommand, RegisterMemberResult> handler;
   @Autowired JdbcTemplate jdbc;
   @Autowired ApplicationEvents events;
 
   @Nested
-  class Handle {
+  final class Handle {
     @Test
     void validCommand_registersTheMember() {
       var result =

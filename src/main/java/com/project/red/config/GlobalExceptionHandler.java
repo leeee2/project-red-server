@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
-class GlobalExceptionHandler {
+final class GlobalExceptionHandler {
   private static final String TYPE_BASE = "https://project-red.com/problems/";
   private static final String VALIDATION_FAILED = "VALIDATION_FAILED";
 

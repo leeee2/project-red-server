@@ -9,7 +9,7 @@ import lombok.Getter;
 import lombok.NonNull;
 
 @Getter
-public class UserRegisteredEvent extends DomainEvent {
+public final class UserRegisteredEvent extends DomainEvent {
   private final UUID userId;
   private final UserRole role;
 

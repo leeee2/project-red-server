@@ -5,7 +5,7 @@ import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-class EmailUniquenessRule implements BusinessRule {
+final class EmailUniquenessRule implements BusinessRule {
   @NonNull private final String email;
   @NonNull private final EmailDuplicationChecker checker;
 

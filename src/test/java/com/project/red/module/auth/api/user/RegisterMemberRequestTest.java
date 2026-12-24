@@ -10,7 +10,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
-class RegisterMemberRequestTest {
+final class RegisterMemberRequestTest {
   private static final Validator VALIDATOR =
       Validation.buildDefaultValidatorFactory().getValidator();
 
@@ -22,7 +22,7 @@ class RegisterMemberRequestTest {
   }
 
   @Nested
-  class EmailConstraints {
+  final class EmailConstraints {
     @ParameterizedTest
     @ValueSource(strings = {"a@b.c", "first.last@mail.example.co.kr"})
     void wellFormedAddress_passes(String value) {
@@ -48,7 +48,7 @@ class RegisterMemberRequestTest {
   }
 
   @Nested
-  class PasswordConstraints {
+  final class PasswordConstraints {
     @ParameterizedTest
     @ValueSource(strings = {"abcd1234", "a1234567", "secret99"})
     void eightCharactersWithLettersAndDigits_passes(String value) {
@@ -64,7 +64,7 @@ class RegisterMemberRequestTest {
   }
 
   @Nested
-  class NicknameConstraints {
+  final class NicknameConstraints {
     @ParameterizedTest
     @ValueSource(strings = {"n", "01234567890123456789"})
     void withinLength_passes(String value) {
@@ -80,7 +80,7 @@ class RegisterMemberRequestTest {
   }
 
   @Nested
-  class EveryField {
+  final class EveryField {
     @ParameterizedTest
     @NullSource
     void allMissing_violateEveryField(String value) {

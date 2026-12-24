@@ -15,7 +15,7 @@ import tools.jackson.databind.ObjectMapper;
 
 @Component
 @RequiredArgsConstructor
-class ProblemDetailAuthenticationEntryPoint implements AuthenticationEntryPoint {
+final class ProblemDetailAuthenticationEntryPoint implements AuthenticationEntryPoint {
   private final ObjectMapper objectMapper;
 
   @Override

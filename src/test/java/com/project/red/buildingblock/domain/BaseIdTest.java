@@ -7,21 +7,21 @@ import java.util.UUID;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-class BaseIdTest {
-  static class FirstId extends BaseId {
+final class BaseIdTest {
+  static final class FirstId extends BaseId {
     FirstId(UUID value) {
       super(value);
     }
   }
 
-  static class SecondId extends BaseId {
+  static final class SecondId extends BaseId {
     SecondId(UUID value) {
       super(value);
     }
   }
 
   @Nested
-  class Constructor {
+  final class Constructor {
     @Test
     void null_isRejected() {
       assertThatThrownBy(() -> new FirstId(null)).isInstanceOf(NullPointerException.class);
@@ -29,7 +29,7 @@ class BaseIdTest {
   }
 
   @Nested
-  class Equals {
+  final class Equals {
     @Test
     void sameTypeAndValue_isTrue() {
       var value = UUID.randomUUID();
@@ -52,7 +52,7 @@ class BaseIdTest {
   }
 
   @Nested
-  class HashCode {
+  final class HashCode {
     @Test
     void equalIds_shareTheSameHashCode() {
       var value = UUID.randomUUID();

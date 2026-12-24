@@ -10,7 +10,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-class UserTest {
+final class UserTest {
   private static final String EMAIL = "user@example.com";
   private static final String NICKNAME = "nickname";
   private static final String RAW_PASSWORD = "abcd1234";
@@ -20,7 +20,7 @@ class UserTest {
   private static final EmailDuplicationChecker DUPLICATED = email -> true;
 
   @Nested
-  class RegisterMember {
+  final class RegisterMember {
     @Test
     void validArguments_registerTheMember() {
       var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED);
@@ -88,7 +88,7 @@ class UserTest {
   }
 
   @Nested
-  class RegisterAdmin {
+  final class RegisterAdmin {
     @Test
     void validArguments_registerTheAdmin() {
       var user = User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED);
@@ -139,7 +139,7 @@ class UserTest {
   }
 
   @Nested
-  class ChangeNickname {
+  final class ChangeNickname {
     @Test
     void newNickname_replacesTheOld() {
       var user = User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, HASHER, NOT_DUPLICATED);

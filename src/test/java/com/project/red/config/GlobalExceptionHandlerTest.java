@@ -20,14 +20,14 @@ import tools.jackson.databind.ObjectMapper;
 
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
-class GlobalExceptionHandlerTest {
+final class GlobalExceptionHandlerTest {
   private static final String TYPE_BASE = "https://project-red.com/problems/";
 
   @LocalServerPort int port;
   @Autowired ObjectMapper mapper;
 
   @Nested
-  class SignUp {
+  final class SignUp {
     @Test
     void duplicateEmail_isConflict() throws Exception {
       post("{\"email\":\"taken@test.com\",\"password\":\"abcd1234\",\"nickname\":\"first\"}");

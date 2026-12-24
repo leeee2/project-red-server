@@ -7,7 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 @Component
-class SpringSecurityPasswordHasher implements PasswordHasher {
+final class SpringSecurityPasswordHasher implements PasswordHasher {
   private final PasswordEncoder delegate =
       PasswordEncoderFactories.createDelegatingPasswordEncoder();
 

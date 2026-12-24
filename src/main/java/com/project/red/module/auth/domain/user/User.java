@@ -26,7 +26,7 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 @Getter
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, callSuper = false)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class User extends AggregateRoot implements Persistable<UserId> {
+public final class User extends AggregateRoot implements Persistable<UserId> {
   @EmbeddedId
   @AttributeOverride(name = "value", column = @Column(name = "user_id"))
   @EqualsAndHashCode.Include
