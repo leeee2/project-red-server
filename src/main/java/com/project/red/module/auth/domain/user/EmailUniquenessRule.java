@@ -11,6 +11,11 @@ record EmailUniquenessRule(@NonNull String email, @NonNull EmailDuplicationCheck
   }
 
   @Override
+  public String getCode() {
+    return "EMAIL_DUPLICATED";
+  }
+
+  @Override
   public String getMessage() {
     return "that email address is already in use";
   }

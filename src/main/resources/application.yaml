@@ -14,6 +14,10 @@ spring:
       hibernate:
         format_sql: true
 
+  mvc:
+    problemdetails:
+      enabled: true
+
   modulith:
     events:
       republish-outstanding-events-on-restart: true

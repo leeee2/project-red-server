@@ -48,6 +48,7 @@ class UserTest {
       assertThatThrownBy(
               () -> User.registerMember(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, DUPLICATED))
           .isInstanceOf(BusinessRuleViolationException.class)
+          .hasFieldOrPropertyWithValue("code", "EMAIL_DUPLICATED")
           .hasMessageContaining("already in use");
     }
 
@@ -115,6 +116,7 @@ class UserTest {
       assertThatThrownBy(
               () -> User.registerAdmin(EMAIL, RAW_PASSWORD, NICKNAME, ENCODER, DUPLICATED))
           .isInstanceOf(BusinessRuleViolationException.class)
+          .hasFieldOrPropertyWithValue("code", "EMAIL_DUPLICATED")
           .hasMessageContaining("already in use");
     }
 
