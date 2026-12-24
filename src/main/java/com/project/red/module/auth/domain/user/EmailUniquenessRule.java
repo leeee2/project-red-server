@@ -2,9 +2,13 @@ package com.project.red.module.auth.domain.user;
 
 import com.project.red.buildingblock.domain.BusinessRule;
 import lombok.NonNull;
+import lombok.RequiredArgsConstructor;
 
-record EmailUniquenessRule(@NonNull String email, @NonNull EmailDuplicationChecker checker)
-    implements BusinessRule {
+@RequiredArgsConstructor
+class EmailUniquenessRule implements BusinessRule {
+  @NonNull private final String email;
+  @NonNull private final EmailDuplicationChecker checker;
+
   @Override
   public boolean isBroken() {
     return checker.isDuplicated(email);
